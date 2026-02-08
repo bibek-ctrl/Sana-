@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEHE...Meri sanu ko lagi mero tarfa bata kuch kuch ❤️</title>  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #ffd1dc, #ff9a9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      color: #333;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      margin-bottom: 15px;
+      color: #ff4b6e;
+    }
+
+    p { font-size: 18px; }
+
+    button {
+      margin: 10px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .yes { background: #ff4b6e; color: white; }
+    .no { background: #ddd; }
+
+    .dance { font-size: 70px; animation: dance 0.8s infinite alternate; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes dance {
+      from { transform: rotate(-12deg) scale(1); }
+      to { transform: rotate(12deg) scale(1.1); }
+    }
+
+    .glow {
+      font-size: 24px;
+      color: #ff4b6e;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff4b6e; }
+      to { text-shadow: 0 0 20px #ff4b6e; }
+    }
+  </style></head><body><div class="card" id="app">
+  <h1> Malkin Ji❤️</h1>
+  <p>Apkey key liye kuch banaya hey..end tak dekhna thik hey</p>
+
+  <p>Achhya herdina bhnxau kya herw na plichhhhhhhhhhhhhhhhhhhh</p>
+  <button class="yes" onclick="startStory()">Hehe aau jaam bhitra sngai</button>
+</div><script>
+const app = document.getElementById("app");
+let teaseLoop = 0;
+
+const confessions = [ 
+
+  "Bidesh ko hawa ley ni xoyo…xudai xani...ya bata sur bhko ❤️",
+  "Abo ek hpta ma 5 months hunxa yeahhhhhhhhh  😊",
+  "Kasto suru suru ma ta hjr tapai bhnthyo j bhneni manthyo ",
+  "Aile ta herta tharkauxa ..tw bhnxa ...sathy haruko aghi ajha bibek arey ..honey wala pati parmeshowr lai naam ley bolauxa",
+  "Hehe...tara maja aauxa ..kati khusi xu",
+  "Oy fuchhi ho aile don baneko kya pitdim...motiii motiiii",
+  "Haina haina jiskeko maaf grdeu 🙏..hehe tmle k bhnexau thaxa mlai yo padda pggl xa k ",
+  "Ummmmmmmmm...ma pggl ho tara tmro maya ma ...hehehehe❤️",
+  "Tmle bhneu hola ..mera pati pgglll hogaya koi bachao bachaoooo...nautanki nttk prxa bhnexau hana ",
+  "Pglll bhyo bhneu hola ..lekhna laye bhney ta lekheko lekhai gunxu agadi badum hussssssssss"
+];
+
+function startStory() {
+  showConfession(0);
+}
+
+function showConfession(i) {
+  if (i >= confessions.length) return showProposal();
+
+  app.innerHTML = `<p class="glow">${confessions[i]}</p>`;
+  setTimeout(() => showConfession(i + 1), 6000);
+}
+
+function showProposal() {
+  app.innerHTML = `
+    <h1>Kya aapkey tooth paste mein nama hey? </h1>
+    <h1>eyy sorry sorry ad chalauna laye </h1>
+    <h1> Will uh be mine forever</h1>
+    <button class="yes" onclick="yesClicked()">Yes</button>
+    <button class="no" id="noBtn" onclick="noClicked()">No</button>
+  `;
+
+  makeNoRunAway();
+}
+
+function makeNoRunAway() {
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+  });
+}
+
+function yesClicked() {
+  if (teaseLoop < 2) {
+    teaseLoop++;
+app.innerHTML = `
+  <h1>Ek pali No click garera ni hera na… 🥲</h1>
+  <p>No ma ni kei xa…</p>
+  <button class="no" id="noBtn" onclick="showProposal()">
+    ${teaseLoop === 2 ? "satauna maja aauxa tmlai 😆" : "Okay click No"}
+  </button>
+`;
+   
+    setTimeout(makeNoRunAway, 100);
+    return;
+  }
+
+  finalDrama();
+}
+
+function noClicked() {
+  app.innerHTML = `
+    <h1>Dil na todo meri gulabboo… 😭</h1>
+    <button class="yes" onclick="finalDrama()">Okay Yes ❤️</button>
+  `;
+}
+
+function finalDrama() {
+  app.innerHTML = `
+    <div class="dance">🕺💃</div>
+    <h1 class="glow">Hehe… ab tu fasgayi mere jaal mein 😈</h1>
+    <p>Kaha jayegi ab tu… kya karegi beti…</p>
+  `;
+
+  setTimeout(() => {
+    app.innerHTML += `<p style="font-size:28px;margin-top:20px;">Ahahahahahahahahahhahah 😆❤️</p>`;
+  }, 2500);
+}
+</script></body>
+</html>
